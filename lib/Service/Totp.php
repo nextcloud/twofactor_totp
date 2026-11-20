@@ -124,9 +124,11 @@ class Totp implements ITotp {
 
 	#[Override]
 	public function deleteSecret(IUser $user, bool $byAdmin = false): void {
+		$wasCreatedOnly = false;
 		try {
 			// TODO: execute DELETE sql in mapper instead
 			$dbSecret = $this->secretMapper->getSecret($user);
+			$wasCreatedOnly = $dbSecret->getState() === ITotp::STATE_CREATED;
 			$this->secretMapper->delete($dbSecret);
 		} catch (DoesNotExistException) {
 			// Ignore
@@ -134,7 +136,8 @@ class Totp implements ITotp {
 
 		if ($byAdmin) {
 			$this->eventDispatcher->dispatch(DisabledByAdmin::class, new DisabledByAdmin($user));
-		} else {
+		} elseif (!$wasCreatedOnly) {
+			// Skipped for an aborted setup, which never enabled TOTP
 			$this->eventDispatcher->dispatch(StateChanged::class, new StateChanged($user, false));
 		}
 	}
