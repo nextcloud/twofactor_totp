@@ -3,167 +3,204 @@
   - SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
-<template>
-	<div>
-		<template v-if="loading">
-			<span class="icon-loading-small totp-loading" />
-			<span> {{ t('twofactor_totp', 'Enable TOTP') }} </span>
-		</template>
-		<div v-else>
-			<input id="totp-enabled"
-				v-model="enabled"
-				type="checkbox"
-				class="checkbox"
-				:disabled="loading"
-				@change="toggleEnabled">
-			<label for="totp-enabled">{{
-				t('twofactor_totp', 'Enable TOTP')
-			}}</label>
-		</div>
-
-		<SetupConfirmation v-if="secret"
-			:secret="secret"
-			:qr-url="qrUrl"
-			:loading="loadingConfirmation"
-			:confirmation="confirmation"
-			@update:confirmation="confirmation = $event"
-			@confirm="enableTOTP" />
-	</div>
-</template>
-
-<script>
+<script setup>
+import QR from '@chenfengyuan/vue-qrcode'
+import { showError } from '@nextcloud/dialogs/toast'
+import { t } from '@nextcloud/l10n'
 import { confirmPassword } from '@nextcloud/password-confirmation'
 import '@nextcloud/password-confirmation/style.css'
+import { ref } from 'vue'
+import NcButton from '@nextcloud/vue/components/NcButton'
+import NcDialog from '@nextcloud/vue/components/NcDialog'
+import NcFormBox from '@nextcloud/vue/components/NcFormBox'
+import NcFormBoxSwitch from '@nextcloud/vue/components/NcFormBoxSwitch'
+import NcLoadingIcon from '@nextcloud/vue/components/NcLoadingIcon'
+import NcTextField from '@nextcloud/vue/components/NcTextField'
 
 import Logger from '../logger.js'
-import SetupConfirmation from './SetupConfirmation.vue'
 import state from '../state.js'
 import { useTotpStore } from '../store.js'
 
-export default {
-	name: 'PersonalTotpSettings',
-	components: {
-		SetupConfirmation,
-	},
-	setup() {
-		return { totpStore: useTotpStore() }
-	},
-	data() {
-		return {
-			loading: false,
-			loadingConfirmation: false,
-			enabled: this.totpStore.totpState === state.STATE_ENABLED,
-			secret: undefined,
-			qrUrl: '',
-			confirmation: '',
-		}
-	},
-	computed: {
-		state() {
-			return this.totpStore.totpState
-		},
-	},
-	methods: {
-		toggleEnabled() {
-			if (this.loading) {
-				// Ignore event
-				Logger.debug('still loading -> ignoring event')
-				return
-			}
+const totpStore = useTotpStore()
 
-			if (this.enabled) {
-				return this.createTOTP()
-			} else {
-				return this.disableTOTP()
-			}
-		},
+const loading = ref(false)
+const loadingConfirmation = ref(false)
+const enabled = ref(totpStore.totpState === state.STATE_ENABLED)
+const secret = ref('')
+const qrUrl = ref('')
+const confirmation = ref('')
+const confirmationError = ref('')
 
-		createTOTP() {
-			// Show loading spinner
-			this.loading = true
+// Split around the placeholder so the secret can be rendered in monospace without v-html
+// TRANSLATORS {secret} is replaced by the TOTP secret key; keep the placeholder unchanged
+const [secretTextBefore, secretTextAfter] = t('twofactor_totp', 'Your secret is {secret}. Enter it manually, or scan the QR code with an authenticator app.').split('{secret}')
 
+/**
+ * Start the setup or disable TOTP, depending on the new switch state
+ *
+ * @param {boolean} value the new switch state
+ */
+async function toggleEnabled(value) {
+	if (loading.value) {
+		// Ignore event
+		Logger.debug('still loading -> ignoring event')
+		return
+	}
+
+	// Not disabled while loading, so the switch keeps focus
+	loading.value = true
+	enabled.value = value
+
+	try {
+		await confirmPassword()
+	} catch {
+		enabled.value = !value
+		loading.value = false
+		return
+	}
+
+	try {
+		if (value) {
 			Logger.debug('starting setup')
-
-			return confirmPassword()
-				.then(() => this.totpStore.enable())
-				.then(({ secret, qrUrl }) => {
-					this.secret = secret
-					this.qrUrl = qrUrl
-					// If the state could be changed, keep showing the loading
-					// spinner until the user has finished the registration
-					this.loading
-						= this.totpStore.totpState === state.STATE_CREATED
-				})
-				.catch((e) => {
-					OC.Notification.showTemporary(
-						t('twofactor_totp', 'Could not enable TOTP'),
-					)
-					Logger.error('Could not enable TOTP', e)
-
-					// Restore on error
-					this.loading = false
-					this.enabled = false
-				})
-				.catch((e) => Logger.error(e))
-		},
-
-		enableTOTP() {
-			// Show loading spinner and disable input elements
-			this.loading = true
-			this.loadingConfirmation = true
-
-			Logger.debug('starting enable')
-
-			return confirmPassword()
-				.then(() => this.totpStore.confirm(this.confirmation))
-				.then(() => {
-					if (this.totpStore.totpState === state.STATE_ENABLED) {
-						// Success
-						this.loading = false
-						this.enabled = true
-						this.qrUrl = ''
-						this.secret = undefined
-					} else {
-						OC.Notification.showTemporary(
-							t(
-								'twofactor_totp',
-								'Could not verify your key. Please try again',
-							),
-						)
-					}
-
-					this.confirmation = ''
-					this.loadingConfirmation = false
-				})
-				.catch((error) => {
-					OC.Notification.showTemporary(
-						t('twofactor_totp', 'Could not confirm TOTP'),
-					)
-					Logger.error('Could not confirm TOTP', { error })
-				})
-				.catch(Logger.error.bind(this))
-		},
-
-		disableTOTP() {
-			// Show loading spinner
-			this.loading = true
-
+			const setup = await totpStore.enable()
+			secret.value = setup.secret
+			qrUrl.value = setup.qrUrl
+		} else {
 			Logger.debug('starting disable')
+			await totpStore.disable()
+		}
+	} catch (error) {
+		showError(value
+			? t('twofactor_totp', 'Could not enable TOTP')
+			: t('twofactor_totp', 'Could not disable TOTP'))
+		Logger.error('Could not change TOTP state', { error })
 
-			return confirmPassword()
-				.then(() => this.totpStore.disable())
-				.then(() => (this.enabled = false))
-				.catch(Logger.error.bind(this))
-				.then(() => (this.loading = false))
-		},
-	},
+		// Restore on error
+		enabled.value = !value
+	} finally {
+		loading.value = false
+	}
+}
+
+/**
+ * Verify the entered code to finish the setup
+ */
+async function enableTOTP() {
+	if (loadingConfirmation.value) {
+		return
+	}
+
+	loadingConfirmation.value = true
+	confirmationError.value = ''
+
+	Logger.debug('starting enable')
+
+	try {
+		await confirmPassword()
+		await totpStore.confirm(confirmation.value)
+		if (totpStore.totpState === state.STATE_ENABLED) {
+			// Success
+			qrUrl.value = ''
+			secret.value = ''
+			confirmation.value = ''
+		} else {
+			// Code is kept so Verify stays enabled and focus is not lost
+			confirmationError.value = t('twofactor_totp', 'Could not verify your key. Please try again')
+		}
+	} catch (error) {
+		showError(t('twofactor_totp', 'Could not confirm TOTP'))
+		Logger.error('Could not confirm TOTP', { error })
+	} finally {
+		loadingConfirmation.value = false
+	}
+}
+
+/**
+ * Drop the unconfirmed secret when the setup dialog is closed without verifying
+ */
+async function cancelSetup() {
+	secret.value = ''
+	qrUrl.value = ''
+	confirmation.value = ''
+	confirmationError.value = ''
+	enabled.value = false
+
+	try {
+		await confirmPassword()
+		await totpStore.disable()
+	} catch (error) {
+		Logger.error('Could not discard TOTP setup', { error })
+	}
 }
 </script>
 
+<template>
+	<div>
+		<NcFormBox>
+			<NcFormBoxSwitch :model-value="enabled"
+				:label="t('twofactor_totp', 'Authenticator app')"
+				:description="t('twofactor_totp', 'Time-based one-time password (TOTP)')"
+				@update:model-value="toggleEnabled" />
+		</NcFormBox>
+
+		<!-- Outside the form box, whose context would give the dialog buttons the row radius -->
+		<NcDialog v-if="secret"
+			:name="t('twofactor_totp', 'Set up authenticator app')"
+			:no-close="loadingConfirmation"
+			size="small"
+			is-form
+			@submit="enableTOTP"
+			@update:open="cancelSetup">
+			<div class="setup-dialog">
+				<QR class="setup-dialog__qr" :value="qrUrl" :options="{ width: 150 }" />
+				<p class="setup-dialog__text">
+					{{ secretTextBefore }}<code class="setup-dialog__secret">{{ secret }}</code>{{ secretTextAfter }}
+				</p>
+				<NcTextField v-model="confirmation"
+					:label="t('twofactor_totp', 'Verification code from app')"
+					:error="!!confirmationError"
+					:helper-text="confirmationError"
+					minlength="6"
+					maxlength="10"
+					autocomplete="one-time-code"
+					inputmode="numeric"
+					autocapitalize="off" />
+			</div>
+
+			<template #actions>
+				<NcButton wide :disabled="loadingConfirmation" @click="cancelSetup">
+					{{ t('twofactor_totp', 'Cancel') }}
+				</NcButton>
+				<NcButton type="submit"
+					variant="primary"
+					wide
+					:disabled="!confirmation">
+					<template v-if="loadingConfirmation" #icon>
+						<NcLoadingIcon />
+					</template>
+					{{ t('twofactor_totp', 'Verify') }}
+				</NcButton>
+			</template>
+		</NcDialog>
+	</div>
+</template>
+
 <style scoped>
-.totp-loading {
-	display: inline-block;
-	vertical-align: sub;
-	margin-inline: -2px 4px;
+.setup-dialog {
+	display: flex;
+	flex-direction: column;
+	gap: calc(2 * var(--default-grid-baseline));
+}
+
+.setup-dialog__qr {
+	align-self: center;
+}
+
+.setup-dialog__text {
+	overflow-wrap: anywhere;
+}
+
+.setup-dialog__secret {
+	font-family: monospace;
 }
 </style>
