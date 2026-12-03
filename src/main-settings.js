@@ -13,7 +13,6 @@ import PersonalTotpSettings from './components/PersonalTotpSettings.vue'
 
 const pinia = createPinia()
 const app = createApp(PersonalTotpSettings)
-app.mixin({ methods: { t } })
 app.use(pinia)
 
 const store = useTotpStore(pinia)

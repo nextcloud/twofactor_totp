@@ -12,6 +12,7 @@ namespace OCA\TwoFactorTOTP\Unit\Service;
 
 use OCA\TwoFactorTOTP\Db\TotpSecret;
 use OCA\TwoFactorTOTP\Db\TotpSecretMapper;
+use OCA\TwoFactorTOTP\Event\StateChanged;
 use OCA\TwoFactorTOTP\Service\ITotp;
 use OCA\TwoFactorTOTP\Service\Totp;
 use OCP\AppFramework\Db\DoesNotExistException;
@@ -142,5 +143,38 @@ final class TotpTest extends TestCase {
 
 		$user = $this->createStub(IUser::class);
 		$totp->createSecret($user);
+	}
+
+	private function buildTotpWithStoredSecret(int $state, IEventDispatcher $eventDispatcher): Totp {
+		$secret = new TotpSecret();
+		$secret->setState($state);
+		$secretMapper = $this->createMock(TotpSecretMapper::class);
+		$secretMapper->method('getSecret')->willReturn($secret);
+		$secretMapper->expects($this->once())->method('delete')->with($secret);
+		return new Totp(
+			$secretMapper,
+			$this->crypto,
+			$eventDispatcher,
+			$this->createStub(ISecureRandom::class),
+			$this->appConfig,
+		);
+	}
+
+	public function testDeleteSecretOfAbortedSetupDispatchesNoEvent(): void {
+		$eventDispatcher = $this->createMock(IEventDispatcher::class);
+		$eventDispatcher->expects($this->never())->method('dispatch');
+		$totp = $this->buildTotpWithStoredSecret(ITotp::STATE_CREATED, $eventDispatcher);
+
+		$totp->deleteSecret($this->createStub(IUser::class));
+	}
+
+	public function testDeleteSecretOfEnabledSecretDispatchesStateChanged(): void {
+		$eventDispatcher = $this->createMock(IEventDispatcher::class);
+		$eventDispatcher->expects($this->once())
+			->method('dispatch')
+			->with(StateChanged::class, $this->callback(fn (StateChanged $event): bool => $event->isEnabled() === false));
+		$totp = $this->buildTotpWithStoredSecret(ITotp::STATE_ENABLED, $eventDispatcher);
+
+		$totp->deleteSecret($this->createStub(IUser::class));
 	}
 }
