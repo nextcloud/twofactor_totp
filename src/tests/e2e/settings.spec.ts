@@ -7,7 +7,7 @@ import { test, expect, type Page } from '@playwright/test'
 import { login } from './login'
 import { TOTP } from 'totp-generator'
 import { disableTwofactorAuth, enforceTwofactorAuth } from './occ'
-import { extractTotpKey, waitForNextToken } from './totp'
+import { waitForNextToken } from './totp'
 
 test.beforeAll(async () => {
 	await enforceTwofactorAuth(false)
@@ -23,23 +23,22 @@ export async function enableTotp(page: Page) {
     await page.getByRole('button', { name: 'Settings menu' }).click()
     await page.getByRole('link', { name: 'Personal settings' }).click()
     await page.getByLabel('Personal').getByRole('link', { name: 'Security' }).click()
-    await page.getByText('Enable TOTP').click()
+    await page.getByRole('switch', { name: 'Authenticator app' }).click({ force: true })
 
     // Assert setup instructions to be shown
-    await expect(page.locator('#twofactor-totp-settings')).toContainText('Your new TOTP secret is:')
-    await expect(page.locator('#twofactor-totp-settings')).toContainText('For quick setup, scan this QR code with your TOTP app:')
-    await expect(page.locator('canvas')).toBeVisible();
-    await expect(page.locator('#twofactor-totp-settings')).toContainText('After you configured your app, enter a test code below to ensure everything works correctly:')
+    await expect(page.getByRole('dialog', { name: 'Set up authenticator app' })).toContainText('Enter it manually, or scan the QR code with an authenticator app.')
+    await expect(page.getByRole('dialog').locator('canvas')).toBeVisible();
 
     // Generate a fake TOTP and enter it
-    const key = await extractTotpKey(page)
+    const key = await page.getByRole('dialog').locator('code').innerText()
     const { otp, expires } = await TOTP.generate(key)
-    await page.getByRole('textbox', { name: 'Authentication code' }).click()
-    await page.getByRole('textbox', { name: 'Authentication code' }).fill(otp)
+    await page.getByRole('textbox', { name: 'Verification code from app' }).fill(otp)
     await page.getByRole('button', { name: 'Verify' }).click()
+    // The closing dialog would otherwise swallow the next forced click on the switch
+    await expect(page.getByRole('dialog', { name: 'Set up authenticator app' })).toBeHidden()
 
     // Assert that TOTP was successfully enabled
-    await expect(page.locator('#totp-enabled')).toBeChecked()
+    await expect(page.getByRole('switch', { name: 'Authenticator app' })).toBeChecked()
 
     return {
         key,
@@ -74,10 +73,10 @@ test('enable TOTP and disable it again', async ({ page }) => {
     await enableTotp(page)
 
     // Disable TOTP
-    await page.getByText('Enable TOTP').click()
+    await page.getByRole('switch', { name: 'Authenticator app' }).click({ force: true })
 
     // Assert that TOTP was successfully disabled
-    await expect(page.locator('#totp-enabled')).not.toBeChecked()
+    await expect(page.getByRole('switch', { name: 'Authenticator app' })).not.toBeChecked()
 })
 
 test('show error when wrong code is entered during setup', async ({ page }) => {
@@ -85,19 +84,18 @@ test('show error when wrong code is entered during setup', async ({ page }) => {
     await page.getByRole('button', { name: 'Settings menu' }).click()
     await page.getByRole('link', { name: 'Personal settings' }).click()
     await page.getByLabel('Personal').getByRole('link', { name: 'Security' }).click()
-    await page.getByText('Enable TOTP').click()
+    await page.getByRole('switch', { name: 'Authenticator app' }).click({ force: true })
 
     // Wait for setup form to appear
-    await expect(page.locator('#twofactor-totp-settings')).toContainText('Your new TOTP secret is:')
+    await expect(page.getByRole('dialog', { name: 'Set up authenticator app' })).toBeVisible()
 
     // Enter a wrong code
-    await page.getByRole('textbox', { name: 'Authentication code' }).fill('000000')
+    await page.getByRole('textbox', { name: 'Verification code from app' }).fill('000000')
     await page.getByRole('button', { name: 'Verify' }).click()
 
-    // Assert that the setup form is still shown (TOTP not confirmed).
-    // Note: after a failed verification, loading stays true so #totp-enabled
-    // is not in the DOM — assert the setup form is still visible instead.
-    await expect(page.locator('#twofactor-totp-settings')).toContainText('Your new TOTP secret is:')
+    // Assert that the setup form is still shown with an error (TOTP not confirmed)
+    await expect(page.getByRole('dialog')).toContainText('Could not verify your key. Please try again')
+    await expect(page.getByRole('dialog', { name: 'Set up authenticator app' })).toBeVisible()
 })
 
 test('submit verification code via Enter key', async ({ page }) => {
@@ -105,36 +103,36 @@ test('submit verification code via Enter key', async ({ page }) => {
     await page.getByRole('button', { name: 'Settings menu' }).click()
     await page.getByRole('link', { name: 'Personal settings' }).click()
     await page.getByLabel('Personal').getByRole('link', { name: 'Security' }).click()
-    await page.getByText('Enable TOTP').click()
+    await page.getByRole('switch', { name: 'Authenticator app' }).click({ force: true })
 
     // Wait for setup form and extract key
-    await expect(page.locator('#twofactor-totp-settings')).toContainText('Your new TOTP secret is:')
-    const key = await extractTotpKey(page)
+    await expect(page.getByRole('dialog', { name: 'Set up authenticator app' })).toBeVisible()
+    const key = await page.getByRole('dialog').locator('code').innerText()
     const { otp } = await TOTP.generate(key)
 
     // Submit via Enter key instead of clicking Verify
-    await page.getByRole('textbox', { name: 'Authentication code' }).fill(otp)
-    await page.getByRole('textbox', { name: 'Authentication code' }).press('Enter')
+    await page.getByRole('textbox', { name: 'Verification code from app' }).fill(otp)
+    await page.getByRole('textbox', { name: 'Verification code from app' }).press('Enter')
 
     // Assert that TOTP was successfully enabled
-    await expect(page.locator('#totp-enabled')).toBeChecked()
+    await expect(page.getByRole('switch', { name: 'Authenticator app' })).toBeChecked()
 })
 
 test('re-enable TOTP after disabling', async ({ page }) => {
     test.slow()
     // Enable and then disable TOTP
     await enableTotp(page)
-    await page.getByText('Enable TOTP').click()
-    await expect(page.locator('#totp-enabled')).not.toBeChecked()
+    await page.getByRole('switch', { name: 'Authenticator app' }).click({ force: true })
+    await expect(page.getByRole('switch', { name: 'Authenticator app' })).not.toBeChecked()
 
     // Re-enable TOTP
-    await page.getByText('Enable TOTP').click()
-    await expect(page.locator('#twofactor-totp-settings')).toContainText('Your new TOTP secret is:')
-    const key = await extractTotpKey(page)
+    await page.getByRole('switch', { name: 'Authenticator app' }).click({ force: true })
+    await expect(page.getByRole('dialog', { name: 'Set up authenticator app' })).toBeVisible()
+    const key = await page.getByRole('dialog').locator('code').innerText()
     const { otp } = await TOTP.generate(key)
-    await page.getByRole('textbox', { name: 'Authentication code' }).fill(otp)
+    await page.getByRole('textbox', { name: 'Verification code from app' }).fill(otp)
     await page.getByRole('button', { name: 'Verify' }).click()
 
     // Assert TOTP is enabled again
-    await expect(page.locator('#totp-enabled')).toBeChecked()
+    await expect(page.getByRole('switch', { name: 'Authenticator app' })).toBeChecked()
 })
