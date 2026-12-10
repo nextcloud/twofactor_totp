@@ -8,13 +8,14 @@ OC.L10N.register(
     "Two-Factor TOTP Provider" : "Davatelj usluge dvofaktorskog TOTP-a",
     "Could not enable TOTP" : "Nije moguće omogućiti TOTP",
     "Could not verify your key. Please try again" : "Vaš ključ nije moguće potvrditi. Pokušajte ponovno",
-    "Enable TOTP" : "Omogući TOTP",
+    "Cancel" : "Otkaži",
+    "Verify" : "Provjeri",
     "Your new TOTP secret is:" : "Vaš novi tajni ključ za TOTP je:",
     "For quick setup, scan this QR code with your TOTP app:" : "Za brzo postavljanje, skenirajte ovaj QR kôd sa svojom aplikacijom TOTP:",
     "After you configured your app, enter a test code below to ensure everything works correctly:" : "Nakon što konfigurirate aplikaciju, unesite testnu šifru navedenu u nastavku kako biste bili sigurni da sve ispravno radi:",
     "Authentication code" : "Šifra za autentifikaciju",
-    "Verify" : "Provjeri",
     "Get the authentication code from the two-factor authentication app on your device." : "Nabavite šifru za autentifikaciju iz aplikacije za dvofaktorsku autentifikaciju na uređaju.",
-    "Submit" : "Šalji"
+    "Submit" : "Šalji",
+    "Enable TOTP" : "Omogući TOTP"
 },
 "nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;");

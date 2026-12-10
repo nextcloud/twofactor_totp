@@ -7,12 +7,13 @@
     "Two-factor TOTP provider" : "Provedor de TOTP de dois fatores",
     "Could not verify your key. Please try again" : "Não foi possível verificar sua chave. Tente novamente.",
     "Could not confirm TOTP" : "Não foi possível confirmar o TOTP",
-    "Enable TOTP" : "Ativar TOTP",
+    "Cancel" : "Cancelar",
+    "Verify" : "Verificar",
     "Your new TOTP secret is:" : "A nova senha TOTP is:",
     "After you configured your app, enter a test code below to ensure everything works correctly:" : "Após configurar seu aplicativo, insira um código de teste abaixo para garantir que tudo funcione corretamente:",
     "Authentication code" : "Código de autenticação",
-    "Verify" : "Verificar",
     "Get the authentication code from the two-factor authentication app on your device." : "Obtenha o código de autenticação de dois fatores da sua aplicação de autenticação, no seu dispositivo.",
-    "Submit" : "Submeter"
+    "Submit" : "Submeter",
+    "Enable TOTP" : "Ativar TOTP"
 },"pluralForm" :"nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;"
 }

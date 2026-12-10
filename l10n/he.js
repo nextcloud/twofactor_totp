@@ -8,11 +8,12 @@ OC.L10N.register(
     "Two-Factor TOTP Provider" : "ספק TOTP לאימות דו־שלבי",
     "Could not enable TOTP" : "לא ניתן להפעיל TOTP",
     "Could not verify your key. Please try again" : "לא ניתן לוודא שהמפתח שלך תקין. נא לנסות שוב",
-    "Enable TOTP" : "הפעלת TOTP",
+    "Cancel" : "Cancel",
+    "Verify" : "אימות",
     "Your new TOTP secret is:" : "סוד ה־TOTP החדש שלך הוא:",
     "Authentication code" : "קוד אימות",
-    "Verify" : "אימות",
     "Get the authentication code from the two-factor authentication app on your device." : "קבלת קוד אימות מיישום אימות דו-מרכיבי בהתקן שלך.",
-    "Submit" : "הגשה"
+    "Submit" : "הגשה",
+    "Enable TOTP" : "הפעלת TOTP"
 },
 "nplurals=3; plural=(n == 1 && n % 1 == 0) ? 0 : (n == 2 && n % 1 == 0) ? 1: 2;");

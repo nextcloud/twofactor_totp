@@ -1,6 +1,7 @@
 { "translations": {
-    "Enable TOTP" : "TOTP Aschalten",
+    "Cancel" : "Cancel",
     "Verify" : "Iwwerpréiwen",
-    "Submit" : "Iwwermëttelen"
+    "Submit" : "Iwwermëttelen",
+    "Enable TOTP" : "TOTP Aschalten"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
 }

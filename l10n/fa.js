@@ -12,13 +12,14 @@ OC.L10N.register(
     "Could not enable TOTP" : "امکان فعال‌سازی TOTP وجود نداشت",
     "Could not verify your key. Please try again" : "کلید شما تأیید نشد. لطفاً دوباره تلاش کنید",
     "Could not confirm TOTP" : "تأیید TOTP امکان‌پذیر نبود",
-    "Enable TOTP" : "فعال‌سازی TOTP",
+    "Cancel" : "انصراف",
+    "Verify" : "تأیید",
     "Your new TOTP secret is:" : "رمز مخفی TOTP جدید شما:",
     "For quick setup, scan this QR code with your TOTP app:" : "برای راه‌اندازی سریع، این کد QR را با برنامه TOTP خود اسکن کنید:",
     "After you configured your app, enter a test code below to ensure everything works correctly:" : "پس از پیکربندی برنامه، یک کد آزمایشی در زیر وارد کنید تا از صحت عملکرد مطمئن شوید:",
     "Authentication code" : "کد احراز هویت",
-    "Verify" : "تأیید",
     "Get the authentication code from the two-factor authentication app on your device." : "کد احراز هویت را از برنامه احراز هویت دو مرحله‌ای دستگاه خود دریافت کنید.",
-    "Submit" : "ارسال"
+    "Submit" : "ارسال",
+    "Enable TOTP" : "فعال‌سازی TOTP"
 },
 "nplurals=2; plural=(n > 1);");
