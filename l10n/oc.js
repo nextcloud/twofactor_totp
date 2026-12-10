@@ -1,9 +1,10 @@
 OC.L10N.register(
     "twofactor_totp",
     {
-    "Enable TOTP" : "Activar TOTP",
-    "Authentication code" : "Còdi d’autentificacion",
+    "Cancel" : "Cancel",
     "Verify" : "Verificar",
-    "Submit" : "Transmetre"
+    "Authentication code" : "Còdi d’autentificacion",
+    "Submit" : "Transmetre",
+    "Enable TOTP" : "Activar TOTP"
 },
 "nplurals=2; plural=(n > 1);");

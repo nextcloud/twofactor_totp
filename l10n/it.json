@@ -10,13 +10,14 @@
     "Could not enable TOTP" : "Impossibile abilitare TOTP",
     "Could not verify your key. Please try again" : "Impossibile verificare la tua chiave. Prova ancora",
     "Could not confirm TOTP" : "Non è stato possibile confermare il TOTP",
-    "Enable TOTP" : "Abilita TOTP",
+    "Cancel" : "Annulla",
+    "Verify" : "Verifica",
     "Your new TOTP secret is:" : "Il tuo nuovo segreto TOTP è:",
     "For quick setup, scan this QR code with your TOTP app:" : "Per una configurazione rapida, scansiona questo codice QR con la tua applicazione TOTP:",
     "After you configured your app, enter a test code below to ensure everything works correctly:" : "Una volta configurata la tua applicazione, digita di seguito un codice di prova per assicurarti che tutto funzioni correttamente:",
     "Authentication code" : "Codice di autenticazione",
-    "Verify" : "Verifica",
     "Get the authentication code from the two-factor authentication app on your device." : "Ottieni il codice di autenticazione dall'applicazione di autenticazione con due fattori sul tuo dispositivo.",
-    "Submit" : "Invia"
+    "Submit" : "Invia",
+    "Enable TOTP" : "Abilita TOTP"
 },"pluralForm" :"nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;"
 }

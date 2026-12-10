@@ -12,13 +12,14 @@ OC.L10N.register(
     "Could not enable TOTP" : "Не удалось включить TOTP",
     "Could not verify your key. Please try again" : "Не удаётся проверить ваш ключ. Попробуйте ещё раз.",
     "Could not confirm TOTP" : "Не удалось подтвердить TOTP",
-    "Enable TOTP" : "Включить TOTP",
+    "Cancel" : "Отмена",
+    "Verify" : "Подтвердить",
     "Your new TOTP secret is:" : "Ваш новый секретный ключ TOTP:",
     "For quick setup, scan this QR code with your TOTP app:" : "Для быстрой настройки отсканируйте QR-код приложением TOTP:",
     "After you configured your app, enter a test code below to ensure everything works correctly:" : "После настройки приложения введите проверочный код в поле ниже:",
     "Authentication code" : "Код аутентификации",
-    "Verify" : "Подтвердить",
     "Get the authentication code from the two-factor authentication app on your device." : "Введите одноразовый код из приложения двухфакторной аутентификации.",
-    "Submit" : "Отправить"
+    "Submit" : "Отправить",
+    "Enable TOTP" : "Включить TOTP"
 },
 "nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || (n%100>=11 && n%100<=14)? 2 : 3);");
