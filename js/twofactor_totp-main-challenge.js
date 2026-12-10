@@ -1,2 +1,2 @@
-(()=>{"use strict";const e=document.querySelector('.totp-form input[name="challenge"]');e&&function(e){e.addEventListener("input",()=>{const t=e.value.replace(/\D/g,"");t!==e.value&&(e.value=t)})}(e)})();
-//# sourceMappingURL=twofactor_totp-main-challenge.js.map?v=85242c9a4e4d172c7b4f
+(()=>{"use strict";function e(e){return e.replace(/\D/g,"")}const t=document.querySelector('.totp-form input[name="challenge"]');t&&function(t){t.addEventListener("input",()=>{const n=t.selectionEnd,l=e(t.value.slice(n)),c=e(t.value.slice(0,n)).slice(0,Math.max(0,6-l.length)),i=(c+l).slice(0,6);i!==t.value&&(t.value=i,t.setSelectionRange(c.length,c.length))})}(t)})();
+//# sourceMappingURL=twofactor_totp-main-challenge.js.map?v=4f59877106ef79171f82
