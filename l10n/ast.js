@@ -6,9 +6,9 @@ OC.L10N.register(
     "Two-Factor TOTP Provider" : "Fornidor de l'autenticación en dos pasos TOTP",
     "Could not enable TOTP" : "Nun se pudo activar l'autenticación TOTP",
     "Could not verify your key. Please try again" : "Nun se pudo verificar la clave. Volvi tentalo",
-    "Enable TOTP" : "Activar l'autenticación TOTP",
-    "Authentication code" : "Códigu d'autenticación",
     "Verify" : "Verificar",
-    "Submit" : "Unviar"
+    "Authentication code" : "Códigu d'autenticación",
+    "Submit" : "Unviar",
+    "Enable TOTP" : "Activar l'autenticación TOTP"
 },
 "nplurals=2; plural=(n != 1);");

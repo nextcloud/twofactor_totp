@@ -12,13 +12,14 @@ OC.L10N.register(
     "Could not enable TOTP" : "Tidak dapat mengaktifkan TOTP",
     "Could not verify your key. Please try again" : "Tidak dapat memverifikasi kunci Anda. Silakan coba lagi",
     "Could not confirm TOTP" : "Tidak dapat mengonfirmasi TOTP",
-    "Enable TOTP" : "Aktifkan TOTP",
+    "Cancel" : "Batal",
+    "Verify" : "Verifikasi",
     "Your new TOTP secret is:" : "Rahasia TOTP baru Anda adalah:",
     "For quick setup, scan this QR code with your TOTP app:" : "Untuk penyiapan cepat, pindai kode QR ini dengan aplikasi TOTP Anda:",
     "After you configured your app, enter a test code below to ensure everything works correctly:" : "Setelah Anda mengonfigurasi aplikasi Anda, masukkan kode uji di bawah ini untuk memastikan semuanya berfungsi dengan benar:",
     "Authentication code" : "Kode autentikasi",
-    "Verify" : "Verifikasi",
     "Get the authentication code from the two-factor authentication app on your device." : "Ambil kode autentikasi dari aplikasi autentikasi dua faktor di perangkat Anda.",
-    "Submit" : "Kirim"
+    "Submit" : "Kirim",
+    "Enable TOTP" : "Aktifkan TOTP"
 },
 "nplurals=1; plural=0;");

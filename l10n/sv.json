@@ -10,13 +10,14 @@
     "Could not enable TOTP" : "Det gick inte att aktivera TOTP",
     "Could not verify your key. Please try again" : "Det gick inte att verifiera nyckeln. Försök igen",
     "Could not confirm TOTP" : "Det gick inte att bekräfta TOTP",
-    "Enable TOTP" : "Aktivera TOTP",
+    "Cancel" : "Avbryt",
+    "Verify" : "Verifiera",
     "Your new TOTP secret is:" : "Din nya TOTP-hemlighet är:",
     "For quick setup, scan this QR code with your TOTP app:" : "Skanna QR-koden med din TOTP-app för snabb konfiguration:",
     "After you configured your app, enter a test code below to ensure everything works correctly:" : "När du har konfigurerat appen anger du en testkod nedan för att kontrollera att allt fungerar:",
     "Authentication code" : "Autentiseringskod",
-    "Verify" : "Verifiera",
     "Get the authentication code from the two-factor authentication app on your device." : "Hämta autentiseringskoden från appen för tvåfaktorsautentisering på din enhet.",
-    "Submit" : "Skicka"
+    "Submit" : "Skicka",
+    "Enable TOTP" : "Aktivera TOTP"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
 }

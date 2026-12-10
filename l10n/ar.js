@@ -11,13 +11,13 @@ OC.L10N.register(
     "A two-factor authentication provider for TOTP (RFC 6238)" : "مزود خدمة المصادقة الثنائية من النوع TOTPـ (RFC 6238)",
     "Could not enable TOTP" : "لم يُمكن تمكين TOTP",
     "Could not verify your key. Please try again" : "تعذّر التحقّق من مفتاحك. يُرجى إعادة المحاولة",
-    "Enable TOTP" : "تفعيل TOTP",
+    "Verify" : "تحقّق",
     "Your new TOTP secret is:" : "كلمة سرية TOTP جديدة",
     "For quick setup, scan this QR code with your TOTP app:" : "لسرعة الإعداد، قم بمسح كود QR هذا بتطبيقك لـ TOTP:",
     "After you configured your app, enter a test code below to ensure everything works correctly:" : "بعد أن انتهيت من إعداد تطبيقك، أدخل كوداً تجريبيّاَ أدناه للتأكد من أن كل شيء يعمل كما يجب:",
     "Authentication code" : "رمز المصادقة",
-    "Verify" : "تحقّق",
     "Get the authentication code from the two-factor authentication app on your device." : "احصل على رمز التحقّق من تطبيق التحقق ثنائي العوامل على جهازك.",
-    "Submit" : "إرسال "
+    "Submit" : "إرسال ",
+    "Enable TOTP" : "تفعيل TOTP"
 },
 "nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;");
