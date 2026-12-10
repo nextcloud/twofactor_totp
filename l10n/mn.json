@@ -10,13 +10,14 @@
     "Could not enable TOTP" : "TOTP-г идэвхжүүлж чадсангүй",
     "Could not verify your key. Please try again" : "Таны түлхүүрийг баталгаажуулж чадсангүй. Дахин оролдоно уу",
     "Could not confirm TOTP" : "TOTP-г баталгаажуулж чадсангүй",
-    "Enable TOTP" : "TOTP эрх олгох",
+    "Cancel" : "болиулах",
+    "Verify" : "Шалнгах",
     "Your new TOTP secret is:" : "Таны шинэ TOTP нууц:",
     "For quick setup, scan this QR code with your TOTP app:" : "Хурдан тохируулахын тулд энэ QR кодыг TOTP апп-аараа уншуулна уу:",
     "After you configured your app, enter a test code below to ensure everything works correctly:" : "Аппаа тохируулсны дараа бүх зүйл зөв ажиллаж байгаа эсэхийг шалгахын тулд доор туршилтын код оруулна уу:",
     "Authentication code" : "баталгаажуулсан код",
-    "Verify" : "Шалнгах",
     "Get the authentication code from the two-factor authentication app on your device." : "Таны төхөөрөмж дээрх хоёр хүчин зүйл нь таних апп-аас баталгаажуулах кодыг аваарай.",
-    "Submit" : "мэдэгдэх"
+    "Submit" : "мэдэгдэх",
+    "Enable TOTP" : "TOTP эрх олгох"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
 }

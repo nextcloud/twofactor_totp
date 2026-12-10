@@ -1,8 +1,9 @@
 OC.L10N.register(
     "twofactor_totp",
     {
-    "Enable TOTP" : "TOTP Aschalten",
+    "Cancel" : "Cancel",
     "Verify" : "Iwwerpréiwen",
-    "Submit" : "Iwwermëttelen"
+    "Submit" : "Iwwermëttelen",
+    "Enable TOTP" : "TOTP Aschalten"
 },
 "nplurals=2; plural=(n != 1);");

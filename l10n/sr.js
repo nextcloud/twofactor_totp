@@ -11,13 +11,14 @@ OC.L10N.register(
     "A two-factor authentication provider for TOTP (RFC 6238)" : "Пружалац двофакторске провере идентитета за TOTP (RFC 6238)",
     "Could not enable TOTP" : "Не могу да укључим TOTP",
     "Could not verify your key. Please try again" : "Не могу да верификујем Ваш кључ. Пробајте поново",
-    "Enable TOTP" : "Укључи TOTP",
+    "Cancel" : "Откажи",
+    "Verify" : "Провери",
     "Your new TOTP secret is:" : "Ово је Ваша нова TOTP тајна:",
     "For quick setup, scan this QR code with your TOTP app:" : "За брзо подешавање, скенирајте овај QR код са Вашом TOTP апликацијом",
     "After you configured your app, enter a test code below to ensure everything works correctly:" : "Када сте подесили апликацију, унесите пробни код испод да проверите да ли све ради како треба:",
     "Authentication code" : "Код за проверу идентитета",
-    "Verify" : "Провери",
     "Get the authentication code from the two-factor authentication app on your device." : "Узмите идентификациони код из апликације за проверу идентитета са Вашег уређаја.",
-    "Submit" : "Пошаљи"
+    "Submit" : "Пошаљи",
+    "Enable TOTP" : "Укључи TOTP"
 },
 "nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);");

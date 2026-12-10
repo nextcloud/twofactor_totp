@@ -1,9 +1,10 @@
 OC.L10N.register(
     "twofactor_totp",
     {
-    "Enable TOTP" : "Enable TOTP",
-    "Authentication code" : "Autentifikatsiya kodi",
+    "Cancel" : "Bekor qilish",
     "Verify" : "Verify",
-    "Submit" : "Submit"
+    "Authentication code" : "Autentifikatsiya kodi",
+    "Submit" : "Submit",
+    "Enable TOTP" : "Enable TOTP"
 },
 "nplurals=1; plural=0;");

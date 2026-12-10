@@ -6,10 +6,11 @@ OC.L10N.register(
     "TOTP (Authenticator app)" : "TOTP (aplicación de autenticador)",
     "Authenticate with a TOTP app" : "Autenticar con una aplicación TOTP",
     "Could not verify your key. Please try again" : "No fue posible verificar su llave. Favor de volver a intentarlo",
-    "Enable TOTP" : "Habilitar TOTP",
-    "Authentication code" : "Código de autenticación",
+    "Cancel" : "Cancel",
     "Verify" : "Verificar",
+    "Authentication code" : "Código de autenticación",
     "Get the authentication code from the two-factor authentication app on your device." : "Obtenga el código de autenticación de la aplicación de autenticación de dos factores en su dispositivo.",
-    "Submit" : "Enviar"
+    "Submit" : "Enviar",
+    "Enable TOTP" : "Habilitar TOTP"
 },
 "nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;");

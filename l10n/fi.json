@@ -6,13 +6,14 @@
     "Two-Factor TOTP Provider" : "Kaksivaiheinen TOTP-tarjoaja",
     "Could not enable TOTP" : "TOTP:ia ei voitu ottaa käyttöön",
     "Could not verify your key. Please try again" : "Koodin tarkastus epäonnistui. Yritä uudelleen.",
-    "Enable TOTP" : "Käytä TOTP:tä",
+    "Cancel" : "Peruuta",
+    "Verify" : "Vahvista",
     "Your new TOTP secret is:" : "Uusi TOTP-salaisuutesi on:",
     "For quick setup, scan this QR code with your TOTP app:" : "Skannaa tämä QR-koodi TOTP-sovelluksellasi asetusten nopeaa määritystä varten:",
     "After you configured your app, enter a test code below to ensure everything works correctly:" : "Kun olet määrittänyt sovelluksen, kirjoita testikoodi alle varmistaaksesi että kaikki toimii kunnolla:",
     "Authentication code" : "Tunnistautumiskoodi",
-    "Verify" : "Vahvista",
     "Get the authentication code from the two-factor authentication app on your device." : "Hanki tunnistautumiskoodi laitteesi 2-vaiheisen tunnistautumisen sovelluksesta.",
-    "Submit" : "Lähetä"
+    "Submit" : "Lähetä",
+    "Enable TOTP" : "Käytä TOTP:tä"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
 }
