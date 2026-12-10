@@ -70,6 +70,15 @@ occ config:app:set twofactor_totp --type=integer secret_length --value=64
 ## Login with external apps
 Once you enable OTP with Two Factor Totp, your applications (for example your Android app or your GNOME app) will need to login using device passwords. To manage it, [know more here](https://docs.nextcloud.com/server/stable/user_manual/en/session_management.html#managing-devices)
 
+## Audit log
+
+With the `admin_audit` app enabled, these actions are written to the audit log:
+
+| Operation | Logged when |
+|-----------|-------------|
+| `twofactor_totp.provider.enabled` | A user finished setting up TOTP |
+| `twofactor_totp.provider.disabled` | An enabled TOTP secret was removed by the user or by an admin |
+
 ## Development setup
 
 * `composer i`

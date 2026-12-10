@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 namespace OCA\TwoFactorTOTP\Unit\Service;
 
+use OCA\TwoFactorTOTP\AuditLog\Operation;
 use OCA\TwoFactorTOTP\Db\TotpSecret;
 use OCA\TwoFactorTOTP\Db\TotpSecretMapper;
 use OCA\TwoFactorTOTP\Event\StateChanged;
@@ -19,6 +20,7 @@ use OCP\AppFramework\Db\DoesNotExistException;
 use OCP\AppFramework\Services\IAppConfig;
 use OCP\EventDispatcher\IEventDispatcher;
 use OCP\IUser;
+use OCP\Log\Audit\CriticalActionPerformedEvent;
 use OCP\Security\ICrypto;
 use OCP\Security\ISecureRandom;
 use PHPUnit\Framework\MockObject\MockObject;
@@ -163,6 +165,7 @@ final class TotpTest extends TestCase {
 	public function testDeleteSecretOfAbortedSetupDispatchesNoEvent(): void {
 		$eventDispatcher = $this->createMock(IEventDispatcher::class);
 		$eventDispatcher->expects($this->never())->method('dispatch');
+		$eventDispatcher->expects($this->never())->method('dispatchTyped');
 		$totp = $this->buildTotpWithStoredSecret(ITotp::STATE_CREATED, $eventDispatcher);
 
 		$totp->deleteSecret($this->createStub(IUser::class));
@@ -176,5 +179,59 @@ final class TotpTest extends TestCase {
 		$totp = $this->buildTotpWithStoredSecret(ITotp::STATE_ENABLED, $eventDispatcher);
 
 		$totp->deleteSecret($this->createStub(IUser::class));
+	}
+
+	public function testDeleteSecretOfEnabledSecretLogsAuditEvent(): void {
+		$user = $this->createStub(IUser::class);
+		$user->method('getUID')->willReturn('alice');
+		$eventDispatcher = $this->createMock(IEventDispatcher::class);
+		$eventDispatcher->expects($this->once())
+			->method('dispatchTyped')
+			->with($this->callback(function (CriticalActionPerformedEvent $event): bool {
+				$this->assertSame('Two-factor TOTP was disabled for user %s (by admin: %s)', $event->getLogMessage());
+				$this->assertSame(['userId' => 'alice', 'byAdmin' => 'yes'], $event->getParameters());
+				$this->assertSame(Operation::ProviderDisabled->value, $event->getOperation());
+				return true;
+			}));
+		$totp = $this->buildTotpWithStoredSecret(ITotp::STATE_ENABLED, $eventDispatcher);
+
+		$totp->deleteSecret($user, true);
+	}
+
+	public function testEnableLogsAuditEvent(): void {
+		$user = $this->createStub(IUser::class);
+		$user->method('getUID')->willReturn('alice');
+		$secretMapper = $this->createStub(TotpSecretMapper::class);
+		$secretMapper->method('getSecret')->willReturn(new TotpSecret());
+		$eventDispatcher = $this->createMock(IEventDispatcher::class);
+		$eventDispatcher->expects($this->once())
+			->method('dispatchTyped')
+			->with($this->callback(function (CriticalActionPerformedEvent $event): bool {
+				$this->assertSame('Two-factor TOTP was enabled for user %s', $event->getLogMessage());
+				$this->assertSame(['userId' => 'alice'], $event->getParameters());
+				$this->assertSame(Operation::ProviderEnabled->value, $event->getOperation());
+				return true;
+			}));
+		$totp = $this->getMockBuilder(Totp::class)
+			->setConstructorArgs([$secretMapper, $this->crypto, $eventDispatcher, $this->createStub(ISecureRandom::class), $this->appConfig])
+			->onlyMethods(['validateSecret'])
+			->getMock();
+		$totp->expects($this->once())->method('validateSecret')->willReturn(true);
+
+		$this->assertTrue($totp->enable($user, '123456'));
+	}
+
+	public function testEnableWithInvalidCodeLogsNothing(): void {
+		$secretMapper = $this->createStub(TotpSecretMapper::class);
+		$secretMapper->method('getSecret')->willReturn(new TotpSecret());
+		$eventDispatcher = $this->createMock(IEventDispatcher::class);
+		$eventDispatcher->expects($this->never())->method('dispatchTyped');
+		$totp = $this->getMockBuilder(Totp::class)
+			->setConstructorArgs([$secretMapper, $this->crypto, $eventDispatcher, $this->createStub(ISecureRandom::class), $this->appConfig])
+			->onlyMethods(['validateSecret'])
+			->getMock();
+		$totp->expects($this->once())->method('validateSecret')->willReturn(false);
+
+		$this->assertFalse($totp->enable($this->createStub(IUser::class), '000000'));
 	}
 }

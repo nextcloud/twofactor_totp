@@ -12,6 +12,7 @@ namespace OCA\TwoFactorTOTP\Service;
 use Base32\Base32;
 use EasyTOTP\Factory;
 use EasyTOTP\TOTPValidResultInterface;
+use OCA\TwoFactorTOTP\AuditLog\Operation;
 use OCA\TwoFactorTOTP\Db\TotpSecret;
 use OCA\TwoFactorTOTP\Db\TotpSecretMapper;
 use OCA\TwoFactorTOTP\Event\DisabledByAdmin;
@@ -118,6 +119,9 @@ class Totp implements ITotp {
 		$this->secretMapper->update($dbSecret);
 
 		$this->eventDispatcher->dispatch(StateChanged::class, new StateChanged($user, true));
+		$this->eventDispatcher->dispatchTyped(Operation::ProviderEnabled->event('Two-factor TOTP was enabled for user %s', [
+			'userId' => $user->getUID(),
+		]));
 
 		return true;
 	}
@@ -125,10 +129,12 @@ class Totp implements ITotp {
 	#[Override]
 	public function deleteSecret(IUser $user, bool $byAdmin = false): void {
 		$wasCreatedOnly = false;
+		$wasEnabled = false;
 		try {
 			// TODO: execute DELETE sql in mapper instead
 			$dbSecret = $this->secretMapper->getSecret($user);
 			$wasCreatedOnly = $dbSecret->getState() === ITotp::STATE_CREATED;
+			$wasEnabled = $dbSecret->getState() === ITotp::STATE_ENABLED;
 			$this->secretMapper->delete($dbSecret);
 		} catch (DoesNotExistException) {
 			// Ignore
@@ -139,6 +145,13 @@ class Totp implements ITotp {
 		} elseif (!$wasCreatedOnly) {
 			// Skipped for an aborted setup, which never enabled TOTP
 			$this->eventDispatcher->dispatch(StateChanged::class, new StateChanged($user, false));
+		}
+
+		if ($wasEnabled) {
+			$this->eventDispatcher->dispatchTyped(Operation::ProviderDisabled->event('Two-factor TOTP was disabled for user %s (by admin: %s)', [
+				'userId' => $user->getUID(),
+				'byAdmin' => $byAdmin ? 'yes' : 'no',
+			]));
 		}
 	}
 
