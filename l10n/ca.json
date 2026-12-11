@@ -10,6 +10,7 @@
     "Could not enable TOTP" : "No s'ha pogut activar TOTP",
     "Could not verify your key. Please try again" : "No es va poder verificar la vostra clau. Si us plau, torneu-ho a provar",
     "Could not confirm TOTP" : "No s'ha pogut confirmar el TOTP",
+    "Cancel" : "Cancel·la",
     "Verify" : "Verifica",
     "Your new TOTP secret is:" : "El vostre nou secret TOTP és:",
     "For quick setup, scan this QR code with your TOTP app:" : "Per a una configuració ràpida, escaneu aquest codi QR amb l'aplicació TOTP:",

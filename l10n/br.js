@@ -1,6 +1,7 @@
 OC.L10N.register(
     "twofactor_totp",
     {
+    "Cancel" : "Cancel",
     "Verify" : "Gwiriañ",
     "Submit" : "Kinnig"
 },
