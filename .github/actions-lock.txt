@@ -12,7 +12,7 @@ c19a590abea036b5134419d8a045539a lint-eslint.yml
 03759c9dc0fa748cb927b9f9cadf2925 node.yml
 0441cd166b1c20603bf5d305583d01fb npm-audit-fix.yml
 cc0602ed005f19639c69c0b975c9c84f playwright.yml
-6c0a6e9c7ea7e567d30669f96b387e17 pr-feedback.yml
+d99ff10947d45daebbba83dec928eea3 pr-feedback.yml
 58d55b805a7e91980b16749623677f69 psalm.yml
-221cebeb13a95c8091aa717a63990be8 reuse.yml
+5e9f2d17ce026870ff3644530d2405f6 reuse.yml
 09afbe83ba75ae9929eccb6e3b45d1a8 npm-build.yml
