@@ -31,7 +31,7 @@
     "@nextcloud/router": "^3.2.0",
     "@nextcloud/vue": "^9.14.1",
     "pinia": "^2.3.1",
-    "vue": "^3.5.46"
+    "vue": "^3.5.47"
   },
   "browserslist": [
     "extends @nextcloud/browserslist-config"
