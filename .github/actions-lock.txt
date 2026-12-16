@@ -16,3 +16,4 @@ c0309c46b2599b0b071961a28fa3e3e8 pr-feedback.yml
 5e9f2d17ce026870ff3644530d2405f6 reuse.yml
 b80caa55ba1b5c2e290781536246b098 sync-workflow-templates.yml
 09afbe83ba75ae9929eccb6e3b45d1a8 npm-build.yml
+180cf792b17b83632f811be6714d8298 block-stable-migrations.yml
