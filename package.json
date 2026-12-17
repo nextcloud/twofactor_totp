@@ -49,7 +49,7 @@
     "@nextcloud/eslint-config": "^8.4.2",
     "@nextcloud/stylelint-config": "^3.2.2",
     "@nextcloud/webpack-vue-config": "^7.1.0",
-    "@playwright/test": "^1.65.1",
+    "@playwright/test": "^1.66.0",
     "@vitejs/plugin-vue": "^6.0.11",
     "@vue/test-utils": "^2.6.0",
     "eslint-plugin-chai-friendly": "^1.2.1",
