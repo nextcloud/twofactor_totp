@@ -1,8 +1,8 @@
 OC.L10N.register(
     "twofactor_totp",
     {
-    "You enabled TOTP two-factor authentication for your account" : "Je hebt TOTP-tweestapsverificatie voor je account ingeschakeld",
-    "You disabled TOTP two-factor authentication for your account" : "Je hebt TOTP-tweestapsverificatie voor je account uitgeschakeld",
+    "You enabled TOTP two-factor authentication for your account" : "Je schakelde TOTP-tweestapsverificatie voor je account in",
+    "You disabled TOTP two-factor authentication for your account" : "Je schakelde TOTP-tweestapsverificatie voor je account uit",
     "TOTP two-factor authentication disabled by the administration" : "TOTP-tweestapsverificatie uitgeschakeld door de beheerder",
     "TOTP (Authenticator app)" : "TOTP (authenticator-app)",
     "Authenticate with a TOTP app" : "Authenticeren met een TOTP-app",
