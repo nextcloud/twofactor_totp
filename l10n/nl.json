@@ -20,7 +20,7 @@
     "Verify" : "Verifiëren",
     "Your new TOTP secret is:" : "Je nieuwe TOTP-geheim is:",
     "For quick setup, scan this QR code with your TOTP app:" : "Scan voor snelle installatie deze QR-code met je TOTP-app:",
-    "After you configured your app, enter a test code below to ensure everything works correctly:" : "Na het instellen van je app moet je een testcode invoeren om er zeker van te zijn dat alles goed werkt:",
+    "After you configured your app, enter a test code below to ensure everything works correctly:" : "Na het configureren van je app moet je een testcode invoeren om er zeker van te zijn dat alles goed werkt:",
     "Authentication code" : "Authenticatiecode",
     "Get the authentication code from the two-factor authentication app on your device." : "Haal de authenticatiecode uit de app voor tweestapsverificatie op je apparaat.",
     "Submit" : "Versturen",
