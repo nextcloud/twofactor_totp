@@ -1,9 +1,9 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2025 Nextcloud GmbH and Nextcloud contributors
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-import { type Page } from '@playwright/test'
+import type { Page } from '@playwright/test'
 
 /**
  * Log in as the admin user.
@@ -18,7 +18,7 @@ export async function login(page: Page, waitForUrl: boolean = true): Promise<voi
 	await page.locator('#password').press('Enter')
 
 	// Wait for login to finish
-    if (waitForUrl) {
-        await page.waitForURL('**/apps/**', { waitUntil: 'domcontentloaded' })
-    }
+	if (waitForUrl) {
+		await page.waitForURL('**/apps/**', { waitUntil: 'domcontentloaded' })
+	}
 }

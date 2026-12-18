@@ -1,13 +1,12 @@
-/*
+/*!
  * SPDX-FileCopyrightText: 2018 Nextcloud GmbH and Nextcloud contributors
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-import { flushPromises, mount } from '@vue/test-utils'
 import { showError } from '@nextcloud/dialogs/toast'
 import { confirmPassword } from '@nextcloud/password-confirmation'
+import { flushPromises, mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
-
 import PersonalTotpSettings from '../../components/PersonalTotpSettings.vue'
 import { saveState } from '../../services/StateService.js'
 import STATE from '../../state.js'

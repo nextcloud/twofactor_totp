@@ -1,4 +1,4 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2025 Nextcloud GmbH and Nextcloud contributors
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
@@ -14,7 +14,7 @@ const exec = util.promisify(execCallback)
  * @param args Arguments ot pass to occ
  * @return The result of the command
  */
-export async function occ(args: string): Promise<{stdout: string, stderr: string}> {
+export async function occ(args: string): Promise<{ stdout: string, stderr: string }> {
 	return exec(`php ../../occ ${args}`)
 }
 
