@@ -1,10 +1,9 @@
-/*
+/*!
  * SPDX-FileCopyrightText: 2017 Nextcloud GmbH and Nextcloud contributors
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
 import { defineStore } from 'pinia'
-
 import { saveState } from './services/StateService.js'
 import STATE from './state.js'
 

@@ -1,12 +1,12 @@
-/*
+/*!
  * SPDX-FileCopyrightText: 2026 Nextcloud GmbH and Nextcloud contributors
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
 import { createPinia, setActivePinia } from 'pinia'
 import { saveState } from '../services/StateService.js'
-import { useTotpStore } from '../store.js'
 import STATE from '../state.js'
+import { useTotpStore } from '../store.js'
 
 vi.mock('../services/StateService.js', () => ({
 	saveState: vi.fn(),

@@ -8,7 +8,6 @@ import QR from '@chenfengyuan/vue-qrcode'
 import { showError } from '@nextcloud/dialogs/toast'
 import { t } from '@nextcloud/l10n'
 import { confirmPassword } from '@nextcloud/password-confirmation'
-import '@nextcloud/password-confirmation/style.css'
 import { ref } from 'vue'
 import NcButton from '@nextcloud/vue/components/NcButton'
 import NcDialog from '@nextcloud/vue/components/NcDialog'
@@ -16,10 +15,11 @@ import NcFormBox from '@nextcloud/vue/components/NcFormBox'
 import NcFormBoxSwitch from '@nextcloud/vue/components/NcFormBoxSwitch'
 import NcLoadingIcon from '@nextcloud/vue/components/NcLoadingIcon'
 import NcTextField from '@nextcloud/vue/components/NcTextField'
-
 import Logger from '../logger.js'
 import state from '../state.js'
 import { useTotpStore } from '../store.js'
+
+import '@nextcloud/password-confirmation/style.css'
 
 const totpStore = useTotpStore()
 
@@ -137,18 +137,20 @@ async function cancelSetup() {
 <template>
 	<div>
 		<NcFormBox>
-			<NcFormBoxSwitch :model-value="enabled"
+			<NcFormBoxSwitch
+				:modelValue="enabled"
 				:label="t('twofactor_totp', 'Authenticator app')"
 				:description="t('twofactor_totp', 'Time-based one-time password (TOTP)')"
 				@update:model-value="toggleEnabled" />
 		</NcFormBox>
 
 		<!-- Outside the form box, whose context would give the dialog buttons the row radius -->
-		<NcDialog v-if="secret"
+		<NcDialog
+			v-if="secret"
 			:name="t('twofactor_totp', 'Set up authenticator app')"
-			:no-close="loadingConfirmation"
+			:noClose="loadingConfirmation"
 			size="small"
-			is-form
+			isForm
 			@submit="enableTOTP"
 			@update:open="cancelSetup">
 			<div class="setup-dialog">
@@ -156,10 +158,11 @@ async function cancelSetup() {
 				<p class="setup-dialog__text">
 					{{ secretTextBefore }}<code class="setup-dialog__secret">{{ secret }}</code>{{ secretTextAfter }}
 				</p>
-				<NcTextField v-model="confirmation"
+				<NcTextField
+					v-model="confirmation"
 					:label="t('twofactor_totp', 'Verification code from app')"
 					:error="!!confirmationError"
-					:helper-text="confirmationError"
+					:helperText="confirmationError"
 					minlength="6"
 					maxlength="10"
 					autocomplete="one-time-code"
@@ -171,7 +174,8 @@ async function cancelSetup() {
 				<NcButton wide :disabled="loadingConfirmation" @click="cancelSetup">
 					{{ t('twofactor_totp', 'Cancel') }}
 				</NcButton>
-				<NcButton type="submit"
+				<NcButton
+					type="submit"
 					variant="primary"
 					wide
 					:disabled="!confirmation">
