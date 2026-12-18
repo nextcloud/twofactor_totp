@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "4e67c2b86e1088633ec8eae7cee867e3",
+    "content-hash": "9d230163735733acac82a47dffd68f55",
     "packages": [
         {
             "name": "christian-riesen/base32",
@@ -358,20 +358,21 @@
         },
         {
             "name": "psalm/phar",
-            "version": "7.21.1",
+            "version": "7.44.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/psalm/phar.git",
-                "reference": "79136c6aae2c220c6851c68aefd06fb1e96f26ff"
+                "reference": "b5a203e19aeed2f6c933b903e479645ef44204cd"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/psalm/phar/zipball/79136c6aae2c220c6851c68aefd06fb1e96f26ff",
-                "reference": "79136c6aae2c220c6851c68aefd06fb1e96f26ff",
+                "url": "https://api.github.com/repos/psalm/phar/zipball/b5a203e19aeed2f6c933b903e479645ef44204cd",
+                "reference": "b5a203e19aeed2f6c933b903e479645ef44204cd",
                 "shasum": ""
             },
             "require": {
-                "php": "^8.2"
+                "php": "^8.2",
+                "psalm/psalm-plugin-api": "0.5.6"
             },
             "conflict": {
                 "vimeo/psalm": "*"
@@ -387,10 +388,46 @@
             "description": "Composer-based Psalm Phar",
             "support": {
                 "issues": "https://github.com/psalm/phar/issues",
-                "source": "https://github.com/psalm/phar/tree/7.21.1"
+                "source": "https://github.com/psalm/phar/tree/7.44.0"
             },
-            "time": "2026-11-26T00:48:50+00:00",
-            "published-time": "2026-11-26T00:48:59+00:00"
+            "time": "2026-12-17T21:25:21+00:00",
+            "published-time": "2026-12-17T21:25:44+00:00"
+        },
+        {
+            "name": "psalm/psalm-plugin-api",
+            "version": "0.5.6",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/psalm/psalm-plugin-api.git",
+                "reference": "4d07d1f7336761254357a78917c5e06473bd46bc"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/psalm/psalm-plugin-api/zipball/4d07d1f7336761254357a78917c5e06473bd46bc",
+                "reference": "4d07d1f7336761254357a78917c5e06473bd46bc",
+                "shasum": ""
+            },
+            "conflict": {
+                "vimeo/psalm": "<7.0.0-rc3"
+            },
+            "type": "metapackage",
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Daniil Gentili",
+                    "email": "daniil@daniil.it"
+                }
+            ],
+            "description": "Stable, semantically versioned API for Psalm plugins",
+            "support": {
+                "issues": "https://github.com/psalm/psalm-plugin-api/issues",
+                "source": "https://github.com/psalm/psalm-plugin-api/tree/0.5.6"
+            },
+            "time": "2026-12-09T13:41:54+00:00",
+            "published-time": "2026-12-09T13:42:06+00:00"
         },
         {
             "name": "symfony/polyfill-php56",
