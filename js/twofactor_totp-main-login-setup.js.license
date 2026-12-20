@@ -13,7 +13,7 @@ This file is generated from multiple sources. Included packages:
 	- version: 1.0.2
 	- license: MIT
 - semver
-	- version: 7.7.2
+	- version: 7.8.6
 	- license: ISC
 - css-loader
 	- version: 7.1.5
