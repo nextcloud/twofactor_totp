@@ -9,6 +9,7 @@ OC.L10N.register(
     "Two-Factor TOTP Provider" : "مٌوفّر التحقّق المُثنى باستخدام TOTP",
     "Two-factor TOTP provider" : "مزود خدمة المصادقة الثنائية من النوع TOTP",
     "A two-factor authentication provider for TOTP (RFC 6238)" : "مزود خدمة المصادقة الثنائية من النوع TOTPـ (RFC 6238)",
+    "Your secret is {secret}. Enter it manually, or scan the QR code with an authenticator app." : "السرّ الخاص بك هو {secret}. أدخله يدويًا، أو امسح رمز QR باستخدام تطبيق مصادقة.",
     "Could not enable TOTP" : "لم يُمكن تمكين TOTP",
     "Could not disable TOTP" : "تعذّر تعطيل TOTP",
     "Could not verify your key. Please try again" : "تعذّر التحقّق من مفتاحك. يُرجى إعادة المحاولة",
