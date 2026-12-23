@@ -1,7 +1,7 @@
 {
     "require-dev": {
         "nextcloud/rector": "^0.6.0",
-        "rector/rector": "^2.9.6"
+        "rector/rector": "^2.9.7"
     },
     "autoload": {
         "psr-4": {
