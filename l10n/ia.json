@@ -1,5 +1,6 @@
 { "translations": {
     "Cancel" : "Cancel",
-    "Authentication code" : "Codice de authentication"
+    "Authentication code" : "Codice de authentication",
+    "Submit" : "Submitte"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
 }
