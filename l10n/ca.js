@@ -1,14 +1,14 @@
 OC.L10N.register(
     "twofactor_totp",
     {
-    "You enabled TOTP two-factor authentication for your account" : "Heu activat l'autenticació de dos factors TOTP per al vostre compte",
-    "You disabled TOTP two-factor authentication for your account" : "Heu desactivat l'autenticació de dos factors TOTP per al vostre compte",
-    "TOTP two-factor authentication disabled by the administration" : "L'administració ha inhabilitat l'autenticació de dos factors TOTP",
+    "You enabled TOTP two-factor authentication for your account" : "Heu activat l'autenticació de doble factor TOTP per al vostre compte",
+    "You disabled TOTP two-factor authentication for your account" : "Heu desactivat l'autenticació de doble factor TOTP per al vostre compte",
+    "TOTP two-factor authentication disabled by the administration" : "L'administració ha inhabilitat l'autenticació de doble factor TOTP",
     "TOTP (Authenticator app)" : "TOTP (Aplicació d'autenticació)",
     "Authenticate with a TOTP app" : "Autentiqueu-vos amb l'aplicació TOTP",
     "Two-Factor TOTP Provider" : "Proveïdor TOTP de dos factors",
     "Two-factor TOTP provider" : "Proveïdor TOTP de dos factors",
-    "A two-factor authentication provider for TOTP (RFC 6238)" : "Un proveïdor d'autenticació de dos factors per a TOTP (RFC 6238)",
+    "A two-factor authentication provider for TOTP (RFC 6238)" : "Un proveïdor d'autenticació de doble factor per a TOTP (RFC 6238)",
     "Your secret is {secret}. Enter it manually, or scan the QR code with an authenticator app." : "El vostre secret és {secret}. Introduïu-lo manualment o escanegeu el codi QR amb una aplicació d'autenticació.",
     "Could not enable TOTP" : "No s'ha pogut activar TOTP",
     "Could not disable TOTP" : "No s'ha pogut desactivar TOTP",
@@ -24,7 +24,7 @@ OC.L10N.register(
     "For quick setup, scan this QR code with your TOTP app:" : "Per a una configuració ràpida, escaneu aquest codi QR amb l'aplicació TOTP:",
     "After you configured your app, enter a test code below to ensure everything works correctly:" : "Després de configurar l'aplicació, introduïu un codi de prova a sota per garantir que tot funciona correctament:",
     "Authentication code" : "Codi d'autenticació",
-    "Get the authentication code from the two-factor authentication app on your device." : "Obteniu el codi d’autenticació de l’aplicació d’autenticació de dos factors al vostre dispositiu.",
+    "Get the authentication code from the two-factor authentication app on your device." : "Obteniu el codi d’autenticació de l’aplicació d’autenticació de doble factor al vostre dispositiu.",
     "Submit" : "Envia",
     "Enable TOTP" : "Activa TOTP"
 },
