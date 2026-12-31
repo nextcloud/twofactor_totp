@@ -11,6 +11,7 @@ OC.L10N.register(
     "A two-factor authentication provider for TOTP (RFC 6238)" : "Un proveedor de autenticación de dos factores para TOTP (RFC 6238)",
     "Could not enable TOTP" : "No se ha podido activar TOTP",
     "Could not verify your key. Please try again" : "No se ha podido verificar su clave. Por favor, inténtelo de nuevo",
+    "Cancel" : "Cancelar",
     "Verify" : "Verificar",
     "Your new TOTP secret is:" : "Este es tu nuevo secreto TOTP:",
     "For quick setup, scan this QR code with your TOTP app:" : "Para una configuración rápida, escanea este código QR con tu app TOTP:",
