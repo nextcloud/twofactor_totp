@@ -9,7 +9,7 @@ OC.L10N.register(
     "Two-Factor TOTP Provider" : "TOTP-leverantör för tvåfaktorsautentisering",
     "Two-factor TOTP provider" : "TOTP-leverantör för tvåfaktorsautentisering",
     "A two-factor authentication provider for TOTP (RFC 6238)" : "En leverantör av TOTP-baserad tvåfaktorsautentisering (RFC 6238)",
-    "Your secret is {secret}. Enter it manually, or scan the QR code with an authenticator app." : "Din hemlighet är {secret}. Ange den manuellt eller skanna QR-koden med en autentiseringsapp.",
+    "Your secret is {secret}. Enter it manually, or scan the QR code with an authenticator app." : "Din hemliga nyckel är {secret}. Ange den manuellt eller skanna QR-koden med en autentiseringsapp.",
     "Could not enable TOTP" : "Det gick inte att aktivera TOTP",
     "Could not disable TOTP" : "Det gick inte att inaktivera TOTP",
     "Could not verify your key. Please try again" : "Det gick inte att verifiera nyckeln. Försök igen",
