@@ -9,6 +9,7 @@
     "A two-factor authentication provider for TOTP (RFC 6238)" : "Ένας πάροχος πιστοποίησης δύο παραγόντων για TOTP (RFC 6238)",
     "Could not enable TOTP" : "Αδυναμία ενεργοποίησης TOTP",
     "Could not verify your key. Please try again" : "Αδυναμία επαλήθευσης κλειδιού. Παρακαλούμε προσπαθήστε ξανά",
+    "Cancel" : "Ακύρωση",
     "Verify" : "Επαλήθευση",
     "Your new TOTP secret is:" : "Ο νέος κωδικός σας ΤΟΤΡ είναι:",
     "For quick setup, scan this QR code with your TOTP app:" : "Για γρήγορη εγκατάσταση, σαρώστε αυτόν τον κωδικό QR με την εφαρμογή TOTP:",
